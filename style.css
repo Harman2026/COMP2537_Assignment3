@@ -1,0 +1,218 @@
+/* Modern Root variables for smooth theme management */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  color: #102a43;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+  margin: 40px 0 20px 0;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #ef4444;
+  letter-spacing: -1px;
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#controls {
+  margin: 20px auto;
+  padding: 24px;
+  max-width: 850px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+button,
+select {
+  padding: 14px 24px;
+  margin: 8px;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+  background: #2b6cb0;
+  color: white;
+  box-shadow: 0 4px 12px rgba(43, 108, 176, 0.2);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #2c5282;
+  box-shadow: 0 6px 20px rgba(43, 108, 176, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Distinct Action Buttons for a cleaner UX */
+#resetBtn {
+  background: #e53e3e;
+  box-shadow: 0 4px 12px rgba(229, 62, 62, 0.2);
+}
+#resetBtn:hover {
+  background: #c53030;
+  box-shadow: 0 6px 20px rgba(229, 62, 62, 0.3);
+}
+
+#themeBtn {
+  background: #4a5568;
+  box-shadow: 0 4px 12px rgba(74, 85, 104, 0.2);
+}
+#themeBtn:hover {
+  background: #2d3748;
+}
+
+#powerBtn {
+  background: #ecc94b;
+  color: #1a202c;
+  box-shadow: 0 4px 12px rgba(236, 201, 75, 0.2);
+}
+#powerBtn:hover {
+  background: #d69e2e;
+}
+
+select {
+  background: #ffffff;
+  color: #2d3748;
+  border: 2px solid #e2e8f0;
+  padding-right: 30px;
+}
+select:hover {
+  border-color: #cbd5e0;
+}
+
+#status {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  max-width: 950px;
+  margin: 30px auto;
+}
+
+#status p {
+  background: white;
+  padding: 12px 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #4a5568;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+#status p span {
+  color: #2b6cb0;
+  font-size: 1.1rem;
+  margin-left: 4px;
+}
+
+#message {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 25px;
+  color: #38a169;
+  min-height: 40px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#game_grid {
+  max-width: 1100px;
+  margin: 40px auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px;
+}
+
+.card {
+  width: 140px;
+  height: 190px;
+  position: relative;
+  cursor: pointer;
+  margin: 0;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth hovering pop effect */
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+}
+
+.card.matched {
+  cursor: default;
+  transform: none !important;
+}
+
+.card.matched .front_face {
+  border: 4px solid #38a169;
+  box-shadow: 0 0 20px rgba(56, 161, 105, 0.4);
+}
+
+.front_face,
+.back_face {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.2s ease;
+}
+
+.front_face {
+  background: #ffffff;
+  padding: 16px;
+  box-sizing: border-box;
+  object-fit: contain;
+  border: 4px solid #ffffff;
+}
+
+.back_face {
+  background: linear-gradient(135deg, #ffcb05, #ff9900);
+  border: 4px solid #2a75bb;
+  box-sizing: border-box;
+}
+
+/* Dark Mode Overrides */
+.dark {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+}
+
+.dark #controls {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark #status p {
+  background: #1e293b;
+  color: #94a3b8;
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark #status p span {
+  color: #63b3ed;
+}
+
+.dark select {
+  background: #334155;
+  color: #f8fafc;
+  border-color: #475569;
+}
